@@ -30,55 +30,44 @@ Read in this order before picking up any item:
 
 ---
 
-## Open item 1 — Cross-substrate (τ, dt) confirmation (medium effort, high payoff)
+## ~~Open item 1~~ — Cross-substrate (τ, dt) confirmation — **CLOSED 2026-05-05**
 
-**The claim to test.** F-002's plateau structure on the (τ, dt) plane
-(broad-τ × late-dt corner carries the scenario-discriminating signal
-in snapshot-relative ẋ; per-step ẋ carries it at small dt) is currently
-a *brain-only* finding. If glass and quantum confirm it on their
-substrates, F-002 earns its own first-class rule in
-[`H:/mpa-central/RULES.md`](../../mpa-central/RULES.md). For now it
-lives as the rule 5 / 8 worked-instance text and as a brain F-entry.
+**Closed cleanly.** Both mpc-glass (3D EA Ising at four T-scenarios
+spanning Tc) and mpc-quantum (surface-code syndromes at four
+p-scenarios spanning the regime axis) reproduced the broad-τ × late-dt
+plateau under their snapshot-relative ẋ choices. The cross-substrate
+test landed in one session.
 
-**Why it would matter.** A first-class (τ, dt)-region rule means future
-substrates ship with a (τ, dt) reading discipline baked into the
-visualizer's tab template — not just brain-spectrum's. It'd retire any
-remaining "single (τ, dt) point fingerprint" patterns from the
-glass/quantum tabs.
+What got built:
 
-**What to actually do.**
-
-1. Add a position-relative-style ẋ option to `mpc_glass_packs.measurements`
-   and `mpc_quantum_packs.measurements`. The natural snapshot-relative
-   observable on glass is the spin-flip displacement
-   $S(t) - S(t_{\text{snap}})$ (or its replica-mean magnitude); on
-   quantum it's the syndrome-event count since snapshot. Both already
-   know about a snapshot moment per the existing event protocol.
-2. Run a Sweep G-equivalent on each substrate (4 ẋ × 4 scenarios).
-   `mpc-glass` doesn't have four scenarios; use its existing T grid
-   (or whatever spans the regime axis) as the scenario stand-in. For
-   `mpc-quantum`, distance-d × code-rate × physical-error-rate as
-   the scenario axes per F-018.
-3. Read the (τ, dt) tableau on both. The diagnostic signal:
-   - For glass: does the broad-τ × late-dt corner discriminate the
-     T-axis the way it discriminates c/s/k/r on brain?
-   - For quantum: does the same corner discriminate distance / rate /
-     p_phys the way F-018 says it should?
-4. If both confirm: write a new RULES.md rule 12 (or whatever the
-   next number is) — "(τ, dt)-region matters per ẋ choice; the
-   discriminating signal does not live uniformly across the plane."
-   Cross-link the three substrate F-entries that grounded it.
-
-**Effort:** ~4 hours each substrate (mostly the new ẋ option in the
-substrate's measurements module + a sweep script). Substrate-side
-work; no visualizer changes needed for the confirmation itself,
-though the existing glass/quantum tabs would eventually want to
-display the (τ, dt) tableau like brain-spectrum will.
-
-**Failure mode that would be informative:** if glass shows the plateau
-but quantum doesn't, that's substrate-class-conditional and tells you
-the rule belongs in rule 7's substrate-class hierarchy framework, not
-as a substrate-agnostic top-level rule.
+1. **Glass.** [`mpc_glass_packs.measurements.multi_window_fdr_iter`](../../../mpc-glass/mpc_glass_packs/measurements.py)
+   gained `xdot_kind` parameter; new "spin-relative" variant
+   (ẋ_i(t) = s_i(t) − s_i(t_snap)) with 5·τ_max kernel warmup paid in
+   phase B before the d-snapshot. Sweep at L=16, n_real=32, t_w=200,
+   t_obs=10000 in
+   [`mpc-glass/experiments/sweep_g_glass.py`](../../../mpc-glass/experiments/sweep_g_glass.py).
+2. **Quantum.** [`mpc_quantum_packs.measurements.multi_window_fdr_iter`](../../../mpc-quantum/mpc_quantum_packs/measurements.py)
+   gained `xdot_kind`; new "events-since-snap" variant (same per-step
+   ẋ but EMA reset at t_snap). Sweep at d=3, n_shots=256, n_seeds=8 in
+   [`mpc-quantum/experiments/sweep_g_quantum.py`](../../../mpc-quantum/experiments/sweep_g_quantum.py).
+3. **Findings.** Both substrates show scenario discrimination in the
+   broad-τ × late-dt corner of the snapshot-relative ẋ coordinate
+   space. Spread on quantum: 0.010..0.343 (wider than brain's
+   0.005..0.226). Spread on glass: ~0.10..0.27 (narrower; bimodal in
+   T around Tc — substrate-physically consistent).
+4. **Direction.** Substrate-conditional. Brain reads c→s→r monotonic
+   with k lowest. Quantum reads monotonic descending in p. Glass reads
+   bimodal-around-Tc. The *region* (broad-τ × late-dt) is universal;
+   the *direction* is substrate-conditional, exactly the pattern
+   RULES rule 7's hierarchy-direction-inversion codifies.
+5. **RULES.md rule 12 added.** Promotes the (τ, dt)-region operational
+   addendum from rule 8's tail to a first-class rule.
+   [`H:/mpa-central/RULES.md`](../../../mpa-central/RULES.md) §12.
+6. **Cross-substrate F-entries.**
+   [mpc-glass F-019](../../../mpc-glass/docs/journey/FOOTING.md) and
+   [mpc-quantum F-019](../../../mpc-quantum/docs/journey/FOOTING.md)
+   record the substrate-side findings. Brain F-002 in this repo's
+   [FOOTING.md](journey/FOOTING.md) updated to reference the lock-in.
 
 ---
 
@@ -105,11 +94,6 @@ distinction shows up in their early-2000s work on aging in non-stationary
 ensembles. If a clean generalised-β scaling exists for the EMA-of-
 displacement observable, you'd derive it analytically and then check the
 prediction against the four scenarios' (ΔC_d, χ_d) loci at broadest τ.
-
-**Effort:** unknown. Could be a half-day if the answer is "use this
-specific β(τ) scaling from CK 2003" — could be weeks if the right
-scaling needs new theory. Probably better as standalone theory work
-that loops back here once a candidate scaling exists.
 
 **Output if it lands:** F-003 gets updated from "open question" to
 "closed: scaling is X." The visualizer's brain-spectrum tab gains a

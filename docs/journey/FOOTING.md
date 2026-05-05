@@ -96,12 +96,20 @@ deferred-snapshot machinery ensures the kernel is honestly warmed by
 the snapshot time regardless of t_obs; rule-8 budgeting in this
 coordinate space is therefore lighter than for velocity.
 
-**Cross-substrate confirmation owed.** The (τ, dt) plateau structure is
-currently a brain-only finding. If glass and quantum confirm it on
-their substrates, it earns its own first-class rule. For now: brain
-finding, recorded here.
+**Cross-substrate confirmation landed 2026-05-05.** Both mpc-glass (3D EA
+at four T-scenarios spanning Tc) and mpc-quantum (surface-code syndromes
+at four p-scenarios spanning the regime axis) reproduce the broad-τ ×
+late-dt plateau in their snapshot-relative ẋ coordinates. The plateau's
+existence and the scenario-discriminating reading are substrate-invariant;
+the *direction* of the f-vs-scenario ordering is substrate-conditional
+(brain monotonic c→s→r with k lowest; glass bimodal-around-Tc; quantum
+monotonic descending in p). Promoted from rule 8 operational addendum
+to first-class RULES rule 12 this session. See:
+- mpc-glass [`F-019` (cross-substrate FOOTING entry)](../../../mpc-glass/docs/journey/FOOTING.md)
+- mpc-quantum [`F-019`](../../../mpc-quantum/docs/journey/FOOTING.md)
+- [`H:/mpa-central/RULES.md`](../../../mpa-central/RULES.md) rule 12.
 
-**RULES.md edits applied this session:**
+**RULES.md edits applied (this entry's session, 2026-05-04):**
 - Rule 5 extended with the ẋ-coordinate-family discipline (the
   breakpoint must live in the same ẋ-coordinate space as the empirical
   trajectory; bounds and FDR-shape categories computed in one
@@ -109,6 +117,11 @@ finding, recorded here.
 - Rule 8 supplemented with the (τ, dt)-region operational addendum
   (read each ẋ choice in its honest region; reading the wrong region
   returns EMA-decorrelation limit or trail-buildup limit).
+
+**RULES.md edits applied (cross-substrate confirmation session, 2026-05-05):**
+- Rule 12 added — promotes the (τ, dt)-region rule from rule 8's
+  addendum to a first-class universality claim, with mpc-glass and
+  mpc-quantum F-019 entries as cross-substrate evidence.
 
 **Sources:**
 - [`H:/mpc-visualizer/docs/mpa_brain_sweep_findings.md`](H:/mpc-visualizer/docs/mpa_brain_sweep_findings.md)
